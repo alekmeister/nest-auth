@@ -5,18 +5,17 @@ import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AuthenticationModule } from '@nestjs/authentication';
-import { JwtService } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
 
 @Module({
   imports: [
-    PassportModule,
     ConfigModule.forRoot({ isGlobal: true }),
-    AuthenticationModule.forRoot({}),
+    // берём отсюда только PasswordHasher; роуты защищает Passport,
+    // поэтому глобальный guard выключен, иначе он отвечает 401 раньше Passport
+    AuthenticationModule.forRoot({ globalGuard: false }),
     PrismaModule,
     AuthModule,
   ],
   controllers: [AppController],
-  providers: [AppService, JwtService],
+  providers: [AppService],
 })
 export class AppModule {}

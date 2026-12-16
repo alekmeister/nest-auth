@@ -1,7 +1,6 @@
 import {
   ConflictException,
   Injectable,
-  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
@@ -119,10 +118,11 @@ export class AuthService {
       where: {
         id,
       },
+      omit: { password: true },
     });
 
     if (!user) {
-      throw new NotFoundException('Пользователь не найден');
+      throw new UnauthorizedException();
     }
 
     return user;

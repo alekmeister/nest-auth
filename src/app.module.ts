@@ -1,30 +1,22 @@
 import { Module } from '@nestjs/common';
-import {ConfigModule, ConfigService} from '@nestjs/config';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
-import {AuthenticationModule} from "@nestjs/authentication";
+import { AuthenticationModule } from '@nestjs/authentication';
+import { JwtService } from '@nestjs/jwt';
+import { PassportModule } from '@nestjs/passport';
 
 @Module({
   imports: [
+    PassportModule,
     ConfigModule.forRoot({ isGlobal: true }),
-    AuthenticationModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        accessToken: {
-          key: config.getOrThrow('JWT_SECRET'),
-          ttl: config.getOrThrow('JWT_ACCESS_TOKEN_TTL'),
-        },
-        refreshToken: {
-          ttl: config.getOrThrow('JWT_REFRESH_TOKEN_TTL'),
-        },
-      }),
-    }),
+    AuthenticationModule.forRoot({}),
     PrismaModule,
     AuthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, JwtService],
 })
 export class AppModule {}

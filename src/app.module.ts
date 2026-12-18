@@ -5,6 +5,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { getJwtConfig } from './config/jwt.config.js';
+import { AuthenticationModule } from '@nestjs/authentication';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver } from '@nestjs/apollo';
 import { getGraphQLConfig } from './config/graphql.config.js';
@@ -21,7 +22,7 @@ import { UserModule } from './user/user.module.js';
     }),
     // берём отсюда только PasswordHasher; роуты защищает Passport,
     // поэтому глобальный guard выключен, иначе он отвечает 401 раньше Passport
-    // AuthenticationModule.forRoot({ globalGuard: false }),
+    AuthenticationModule.forRoot({ globalGuard: false }),
     // AuthModule,
     //--------------------------
     JwtModule.registerAsync({

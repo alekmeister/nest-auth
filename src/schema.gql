@@ -2,8 +2,22 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type AuthModelGql {
+  accessToken: String!
+}
+
+type Mutation {
+  register(data: RegisterInput!): AuthModelGql!
+}
+
 type Query {
   getUsers: [UserModel!]!
+}
+
+input RegisterInput {
+  email: String!
+  name: String!
+  password: String!
 }
 
 type UserModel {
